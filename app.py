@@ -83,8 +83,8 @@ def chat_with_ai(user_message: str) -> str:
     history = get_history()
     history.append({"role": "user", "content": user_message})
 
-    # GigaChat требует, чтобы system prompt был первым сообщением
-    trimmed = [history[0]] + history[-20:]
+    # GigaChat требует, чтобы system prompt был первым сообщением и не дублировался
+    trimmed = [history[0]] + history[1:][-20:]
 
     client = get_client()
     response = client.chat.completions.create(
@@ -96,7 +96,6 @@ def chat_with_ai(user_message: str) -> str:
     reply = response.choices[0].message.content
     history.append({"role": "assistant", "content": reply})
     return reply
-
 
 # ===== Маршруты =====
 @app.route("/")
