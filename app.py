@@ -1,3 +1,4 @@
+import httpx
 import os
 import uuid
 import time
@@ -38,7 +39,7 @@ def get_gigachat_token() -> str:
     }
     data = {"scope": GIGACHAT_SCOPE}
 
-    resp = requests.post(url, headers=headers, data=data, timeout=30)
+    resp = requests.post(url, headers=headers, data=data, timeout=30, verify=False)
     resp.raise_for_status()
     result = resp.json()
 
@@ -51,10 +52,9 @@ def get_client() -> OpenAI:
     """Создаёт клиент OpenAI SDK с актуальным токеном GigaChat."""
     return OpenAI(
         api_key=get_gigachat_token(),
-        base_url="https://api.giga.chat/v1",
+        base_url="https://sberbank.ru",
+        http_client=httpx.Client(verify=False),
     )
-
-
 # ===== Системный промпт =====
 SYSTEM_PROMPT = """Ты — опытный тревел-планер. Помогай пользователю планировать путешествия.
 
