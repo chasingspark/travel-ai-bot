@@ -52,7 +52,7 @@ def get_client() -> OpenAI:
     """Создаёт клиент OpenAI SDK с актуальным токеном GigaChat."""
     return OpenAI(
         api_key=get_gigachat_token(),
-        base_url="https://sberbank.ru",
+        base_url="https://gigachat.devices.sberbank.ru/api/v1",
         http_client=httpx.Client(verify=False),
     )
 # ===== Системный промпт =====
